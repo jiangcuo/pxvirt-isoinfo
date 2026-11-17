@@ -1,5 +1,6 @@
 //! Inspect installation media without mounting them.
 
+mod comps;
 mod detect;
 mod image;
 mod iso9660;

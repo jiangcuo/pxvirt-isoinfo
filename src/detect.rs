@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use anyhow::Result;
 use serde::Serialize;
 
+use crate::comps::{self, Environment};
 use crate::image::{FileSystem, Image};
 use crate::rules::{ContentRule, LinuxRule, Match, Rules};
 use crate::wim::{self, WimImage};
@@ -34,6 +35,9 @@ pub struct Info {
     pub ostype: Option<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub images: Vec<WimImage>,
+    /// kickstart: environment groups of the package repositories
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub environments: Vec<Environment>,
 }
 
 pub struct Detector<'a> {
@@ -128,6 +132,10 @@ impl<'a> Detector<'a> {
         }
         info.name = Some(name.unwrap_or_else(|| rule.name.clone()));
         info.arch = info.arch.take().map(|arch| self.rules.arch(&arch));
+
+        if info.installer.as_deref() == Some("kickstart") {
+            info.environments = comps::read_environments(self.image, self.fs)?;
+        }
 
         Ok(())
     }
