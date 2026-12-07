@@ -26,7 +26,7 @@ strip = true
 
 [package.metadata.deb]
 section = "admin"
-revision = "2"
+revision = "3"
 extended-description = """\
 Reads ISO 9660 (with Joliet and Rock Ridge) and UDF images without mounting \
 them and reports the operating system, version, architecture and installer \
@@ -38,7 +38,7 @@ assets = [
 ]
 
 [package.metadata.generate-rpm]
-release = "2"
+release = "3"
 assets = [
     { source = "target/release/pxvirt-isoinfo", dest = "/usr/bin/pxvirt-isoinfo", mode = "755" },
     { source = "rules.json", dest = "/usr/share/pxvirt-isoinfo/rules.json", mode = "644" },
